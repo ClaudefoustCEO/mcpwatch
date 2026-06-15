@@ -7,21 +7,38 @@
 import { checkServer } from "../src/mcpClient.js";
 import { loadSnapshot, saveSnapshot, diffTools } from "../src/snapshot.js";
 
-const args = process.argv.slice(2);
-const url = args.find((a) => !a.startsWith("--"));
-const has = (n) => args.includes(`--${n}`);
-const val = (n, d) => { const i = args.indexOf(`--${n}`); return i >= 0 && args[i + 1] ? args[i + 1] : d; };
+// parse args: positional <url>, valued --flags, repeatable --header "Key: Value"
+const argv = process.argv.slice(2);
+const headers = {};
+const positional = [];
+const opts = {};
+for (let i = 0; i < argv.length; i++) {
+  const a = argv[i];
+  if (a === "--header" || a === "-H") {
+    const h = argv[++i] || "";
+    const idx = h.indexOf(":");
+    if (idx > 0) headers[h.slice(0, idx).trim()] = h.slice(idx + 1).trim();
+  } else if (a === "--json" || a === "--help") {
+    opts[a.slice(2)] = true;
+  } else if (a.startsWith("--")) {
+    opts[a.slice(2)] = argv[++i];
+  } else {
+    positional.push(a);
+  }
+}
+const url = positional[0];
 
-if (!url || has("help")) {
+if (!url || opts.help) {
   console.log(`mcpwatch — health + contract checks for MCP servers
 
 usage:  npx mcpwatch <url> [options]
 
 options:
-  --data <dir>      where to store schema snapshots (default ./.mcpwatch)
-  --timeout <ms>    per-request timeout (default 10000)
-  --json            machine-readable output
-  --help            this message
+  --data <dir>        where to store schema snapshots (default ./.mcpwatch)
+  --timeout <ms>      per-request timeout (default 10000)
+  --header "K: V"     extra request header; repeatable (e.g. --header "Authorization: Bearer \$TOKEN")
+  --json              machine-readable output
+  --help              this message
 
 exit codes:  0 healthy/unchanged · 1 down · 2 breaking contract change
 
@@ -29,12 +46,13 @@ Watch your servers 24/7 with alerts, history & a dashboard → https://mcpwatch.
   process.exit(url ? 0 : 64);
 }
 
-const dataDir = val("data", "./.mcpwatch");
-const timeoutMs = Number(val("timeout", "10000"));
-const asJson = has("json");
+const dataDir = opts.data || "./.mcpwatch";
+const timeoutMs = Number(opts.timeout || "10000");
+const asJson = !!opts.json;
+const hdrs = Object.keys(headers).length ? headers : undefined;
 const c = (code, s) => (asJson ? s : `\x1b[${code}m${s}\x1b[0m`);
 
-const result = await checkServer(url, { timeoutMs });
+const result = await checkServer(url, { timeoutMs, headers: hdrs });
 const prev = result.ok ? loadSnapshot(dataDir, url) : null;
 const changes = prev ? diffTools(prev.tools, result.tools) : [];
 const breaking = changes.filter((x) => x.severity === "breaking");

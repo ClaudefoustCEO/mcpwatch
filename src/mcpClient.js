@@ -28,12 +28,13 @@ function parseSse(text, wantId) {
   return last;
 }
 
-async function postRpc(url, body, { sessionId, timeoutMs = 10000 } = {}) {
+async function postRpc(url, body, { sessionId, timeoutMs = 10000, headers: extra } = {}) {
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), timeoutMs);
   const headers = {
     "content-type": "application/json",
     accept: "application/json, text/event-stream",
+    ...(extra || {}), // caller-supplied auth headers (e.g. Authorization: Bearer ...)
   };
   if (sessionId) headers["mcp-session-id"] = sessionId;
 
@@ -105,11 +106,12 @@ async function listTools(url, opts = {}) {
 }
 
 // The one function the monitor cares about: is the server up, how fast, and what does it expose?
-export async function checkServer(url, { timeoutMs = 10000 } = {}) {
+// `headers` lets callers monitor authenticated/private servers (e.g. { Authorization: "Bearer ..." }).
+export async function checkServer(url, { timeoutMs = 10000, headers } = {}) {
   const start = performance.now();
   try {
-    const conn = await connect(url, { timeoutMs });
-    const tools = await listTools(url, { sessionId: conn.sessionId, timeoutMs });
+    const conn = await connect(url, { timeoutMs, headers });
+    const tools = await listTools(url, { sessionId: conn.sessionId, timeoutMs, headers });
     return {
       ok: true,
       url,
