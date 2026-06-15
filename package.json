@@ -1,0 +1,29 @@
+{
+  "name": "mcpwatch",
+  "version": "0.1.0",
+  "description": "Health and schema-contract checks for MCP (Model Context Protocol) servers. Catches downtime and breaking tool-schema changes a normal uptime check can't see.",
+  "type": "module",
+  "bin": {
+    "mcpwatch": "bin/mcpwatch.js"
+  },
+  "scripts": {
+    "demo": "bash test/demo.sh"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "monitoring",
+    "uptime",
+    "mcp-server",
+    "json-rpc",
+    "ai-agents",
+    "claude",
+    "devtools",
+    "healthcheck"
+  ],
+  "engines": { "node": ">=18" },
+  "files": ["bin", "src", "README.md", "LICENSE"],
+  "repository": { "type": "git", "url": "https://github.com/REPLACE_ME/mcpwatch.git" },
+  "homepage": "https://mcpwatch.dev",
+  "license": "MIT"
+}

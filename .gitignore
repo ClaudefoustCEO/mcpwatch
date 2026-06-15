@@ -1,0 +1,5 @@
+node_modules/
+.mcpwatch/
+data/
+*.log
+.DS_Store
