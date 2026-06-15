@@ -23,7 +23,7 @@
   ],
   "engines": { "node": ">=18" },
   "files": ["bin", "src", "README.md", "LICENSE"],
-  "repository": { "type": "git", "url": "https://github.com/REPLACE_ME/mcpwatch.git" },
+  "repository": { "type": "git", "url": "https://github.com/ClaudefoustCEO/mcpwatch.git" },
   "homepage": "https://mcpwatch.app",
   "license": "MIT"
 }

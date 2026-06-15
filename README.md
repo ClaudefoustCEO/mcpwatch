@@ -73,7 +73,7 @@ Additive changes (new tool, new *optional* param, description tweak) are reporte
 
 ## Try it
 ```bash
-git clone https://github.com/REPLACE_ME/mcpwatch && cd mcpwatch
+git clone https://github.com/ClaudefoustCEO/mcpwatch && cd mcpwatch
 npm run demo   # watch it catch a breaking change after a simulated redeploy
 ```
 
