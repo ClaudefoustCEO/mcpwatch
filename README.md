@@ -27,6 +27,13 @@ takes down every agent calling your server.
 latency, and snapshots each tool's input schema so it can flag **breaking contract changes** the
 moment they ship.
 
+## What it finds in the wild
+
+I ran this against 11 public MCP servers. Handshake latency spanned **215×** — from 97ms
+(Hugging Face) to ~21 seconds (GitMCP) — and together they expose 245 tool contracts that
+nobody's watching for breaking changes. Live, always-updated data:
+**[the MCP Reliability Index](https://mcpwatch.app/reliability-index.html)** · [full writeup](https://mcpwatch.app/report.html).
+
 ## Install / run
 
 ```bash
