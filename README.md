@@ -81,12 +81,12 @@ npm run demo   # watch it catch a breaking change after a simulated redeploy
 
 ## Don't want to run cron yourself?
 
-`mcpwatch` checks a server *once*. **[MCPWatch Cloud](https://mcpwatch.dev)** watches all your
+`mcpwatch` checks a server *once*. **[MCPWatch Cloud](https://mcpwatch.app)** watches all your
 servers **24/7** — continuous checks, downtime + breaking-change alerts (email / webhook / Slack),
 latency & uptime history, and a dashboard. Plus the free public
-**[MCP Reliability Index](https://mcpwatch.dev/reliability-index.html)**.
+**[MCP Reliability Index](https://mcpwatch.app/reliability-index.html)**.
 
-→ **[mcpwatch.dev](https://mcpwatch.dev)**
+→ **[mcpwatch.app](https://mcpwatch.app)**
 
 ## License
 MIT

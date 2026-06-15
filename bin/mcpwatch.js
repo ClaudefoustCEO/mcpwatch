@@ -2,7 +2,7 @@
 // mcpwatch — health + contract checks for MCP servers.
 //   npx mcpwatch <url> [--data ./.mcpwatch] [--timeout 10000] [--json]
 // Exit: 0 healthy & unchanged · 1 down/unreachable · 2 breaking contract change.
-// Cron it or drop it in CI. Want it watched 24/7 with alerts? → https://mcpwatch.dev
+// Cron it or drop it in CI. Want it watched 24/7 with alerts? → https://mcpwatch.app
 
 import { checkServer } from "../src/mcpClient.js";
 import { loadSnapshot, saveSnapshot, diffTools } from "../src/snapshot.js";
@@ -25,7 +25,7 @@ options:
 
 exit codes:  0 healthy/unchanged · 1 down · 2 breaking contract change
 
-Watch your servers 24/7 with alerts, history & a dashboard → https://mcpwatch.dev`);
+Watch your servers 24/7 with alerts, history & a dashboard → https://mcpwatch.app`);
   process.exit(url ? 0 : 64);
 }
 
